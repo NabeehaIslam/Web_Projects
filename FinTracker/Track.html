@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Grouped Bar Chart Example</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="Track.css">
+</head>
+
+<body>
+  <header>
+    <div class="home"><a href="HomePage.html">
+        <div class="img">
+          <img src="Group 2.png" alt="pic">
+        </div>
+        <H3>TrackIt</H3>
+      </a></div>
+
+    <nav>
+      <ul>
+
+        <li><a href="Dashboard.html">
+            <div class="img">
+              <img src="House_01.png" alt="pic">
+            </div> DashBoard
+          </a></li>
+
+        <li><a href="Track.html">
+            <div class="img">
+              <img src="Chart_Bar_Vertical_01.png" alt="pic">
+            </div>Tracking
+          </a></li>
+
+        <li><a href="settings.html">
+            <div class="img">
+              <img src="Settings_Future.png" alt="pic">
+            </div>Settings
+          </a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2 style="text-align:center;">Task Overview by Status</h2>
+    <div id="chart-container">
+      <canvas id="taskChart"></canvas>
+    </div>
+
+  </main>
+
+  <script>
+
+     let font=localStorage.getItem("font")
+        if(font=="lighter"){
+             document.documentElement.style.fontWeight = "lighter";
+        }
+        else if(font=="normal"){
+ document.documentElement.style.fontWeight = "normal";
+        }
+        else{
+ document.documentElement.style.fontWeight = "bolder";
+        }
+
+    let mode = localStorage.getItem("mode");
+        if(mode=="dark"){
+             document.documentElement.style.backgroundColor = "black";
+        document.documentElement.style.color = "white";
+        }
+        else{
+             document.documentElement.style.backgroundColor = "white";
+        document.documentElement.style.color = "black";
+        }
+        
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  
+  let today = new Date();
+today = new Date(today.getFullYear(), today.getMonth(), today.getDate()); // remove time
+
+let dailycomplete = 0;
+let weeklycomplete = 0;
+let monthlycomplete = 0;
+
+let dailypending = 0;
+let weeklypending = 0;
+let monthlypending = 0;
+
+for (const element of tasks) {
+  if (!element.edate) continue; // skip if no due date
+
+  // 🔹 Normalize completed date
+  let completedDate = element.datecompleted ? new Date(element.datecompleted) : null;
+  if (completedDate) {
+    completedDate = new Date(completedDate.getFullYear(), completedDate.getMonth(), completedDate.getDate());
+  }
+
+  // 🔹 Normalize end date
+  let endDate = new Date(element.edate);
+  endDate = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
+
+  // 🔹 Difference in days between today and completedDate
+  let diffInDays = completedDate ? (today.getTime() - completedDate.getTime()) / (1000 * 60 * 60 * 24) : null;
+
+  // 🔹 Complete Stats
+  if (element.status === "complete") {
+    if (completedDate && completedDate.getTime() === today.getTime()) {
+      dailycomplete++;
+    }
+
+    if (completedDate && diffInDays <= 7) {
+      weeklycomplete++;
+    }
+
+    if (completedDate && completedDate.getMonth() === today.getMonth() && completedDate.getFullYear() === today.getFullYear()) {
+      monthlycomplete++;
+    }
+  }
+
+  // 🔹 Pending Stats
+  if (element.status !== "complete") {
+    if (endDate.getTime() === today.getTime()) {
+      dailypending++;
+    }
+
+    let pendingDiffDays = (endDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24);
+    if (pendingDiffDays <= 7 && pendingDiffDays >= 0) {
+      weeklypending++;
+    }
+
+    if (endDate.getMonth() === today.getMonth() && endDate.getFullYear() === today.getFullYear()) {
+      monthlypending++;
+    }
+  }
+}
+
+
+
+    const ctx = document.getElementById('taskChart').getContext('2d');
+
+    const taskChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Today', 'This Week', 'This Month'], // "Sort by"
+        datasets: [
+          {
+            label: 'Pending',
+            data: [dailycomplete,weeklycomplete, monthlycomplete ],
+            backgroundColor: 'rgba(255, 99, 132, 0.7)',
+          },
+          {
+            label: 'Completed',
+            data: [dailypending,weeklypending, monthlypending],
+            backgroundColor: 'rgba(75, 192, 192, 0.7)',
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'top'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Number of Tasks'
+            }
+          },
+          x: {
+            title: {
+              display: true
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unique Input Styles</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #fff;
+      --text: #000;
+      --border: #ccc;
+    }
+
+    body.dark {
+      --bg: #222;
+      --text: #fff;
+      --border: #555;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2em;
+      transition: 0.3s;
+    }
+
+    h2 {
+      margin-top: 2em;
+      border-bottom: 1px solid #ddd;
+    }
+
+    input, select, button {
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      border-radius: 5px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    button.toggle-btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 10px 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Floating Label */
+    .input-group {
+      position: relative;
+      margin-top: 30px;
+    }
+
+    .input-group input {
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid var(--border);
+      background: transparent;
+      outline: none;
+      padding: 10px 5px;
+      font-size: 16px;
+    }
+
+    .input-group label {
+      position: absolute;
+      top: 10px;
+      left: 5px;
+      color: gray;
+      transition: 0.3s ease;
+      pointer-events: none;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: -10px;
+      font-size: 12px;
+      color: #007bff;
+    }
+
+    /* Custom Select */
+    select.custom-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--bg) url('data:image/svg+xml;utf8,<svg fill="gray" height="16" width="16" viewBox="0 0 20 20"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 10px center;
+      background-size: 16px;
+      padding-right: 40px;
+    }
+
+    /* Custom Radio */
+    .custom-radio {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .custom-radio input {
+      display: none;
+    }
+
+    .custom-radio label {
+      padding: 8px 16px;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .custom-radio input:checked + label {
+      background-color: #28a745;
+      color: white;
+      border-color: #28a745;
+    }
+
+    /* Animated Border */
+    .animated-input input {
+      border: none;
+      border-bottom: 2px solid var(--border);
+      padding: 10px;
+      width: 100%;
+      background: transparent;
+      outline: none;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .animated-input input:focus {
+      border-bottom-color: #007bff;
+    }
+
+    /* Icon Inside Input */
+    .input-icon {
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .input-icon input {
+      padding-left: 30px;
+    }
+
+    .input-icon::before {
+      content: "🔍";
+      position: absolute;
+      top: 11px;
+      left: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="toggle-btn" onclick="document.body.classList.toggle('dark')">
+    Toggle Light/Dark Mode
+  </button>
+
+  <h2>1. Floating Label Textbox</h2>
+  <div class="input-group">
+    <input type="text" placeholder=" " required>
+    <label>Your Name</label>
+  </div>
+
+  <h2>2. Custom Styled Dropdown</h2>
+  <select class="custom-select">
+    <option disabled selected>Select an option</option>
+    <option>Option A</option>
+    <option>Option B</option>
+  </select>
+
+  <h2>3. Custom Radio Buttons</h2>
+  <div class="custom-radio">
+    <input type="radio" name="choice" id="opt1" checked>
+    <label for="opt1">Yes</label>
+
+    <input type="radio" name="choice" id="opt2">
+    <label for="opt2">No</label>
+  </div>
+
+  <h2>4. Animated Border Input</h2>
+  <div class="animated-input">
+    <input type="text" placeholder="Enter email">
+  </div>
+
+  <h2>5. Input with Icon</h2>
+  <div class="input-icon">
+    <input type="text" placeholder="Search...">
+  </div>
+
+</body>
+</html>

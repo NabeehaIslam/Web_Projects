@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Book</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body >
+    <h1>Add New Contact</h1>
+    <form id="form">
+        <input type="text" name="Name" id="Name" required placeholder="Enter Name">
+        <input type="text" name="Contact" id="Contact" required placeholder="Enter Contact Number">
+
+         <button type="submit">Save</button>
+    </form>
+
+    <h2>All Contacts</h2>
+    <div class="container">
+  <ul id="contactList" ></ul>
+    </div>
+   
+
+    <div id="editForm" style="display: none;">
+  <h3>Edit Contact</h3>
+  <input type="text" id="editName" placeholder="Name">
+  <input type="text" id="editPhone" placeholder="Phone">
+  <button onclick="submitEdit()">Update</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

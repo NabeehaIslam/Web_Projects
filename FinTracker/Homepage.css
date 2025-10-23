@@ -1,0 +1,133 @@
+  * {
+    margin: 0px;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    font-family: "Libertinus Mono", monospace;
+    color: white;
+  }
+
+  .home {
+    background-color: rgb(243, 130, 8);
+    text-align: center;
+    width: 100%;
+    height: 10vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  nav {
+    background-color: black;
+    border: 2px solid black;
+    width: 100%;
+    height: 15vh;
+  }
+
+  li:active {
+    color: rgb(243, 130, 8);
+    font-weight: bold;
+    cursor: pointer;
+    border-bottom: 2px solid rgb(243, 130, 8);
+  }
+
+  li:hover {
+    cursor: pointer;
+    border-bottom: 2px solid rgb(243, 130, 8);
+  }
+
+  img {
+    max-width: 50px;
+    max-height: 40px;
+
+  }
+
+  main {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: space-evenly;
+    align-items: center;
+  }
+
+  .greeting {
+    display: flex;
+    justify-content: center;
+    /* horizontal */
+    align-items: center;
+    /* vertical */
+    text-align: center;
+    margin-top: 20px;
+    width: 80%;
+    height: 30vh;
+    text-align: center;
+    background-color: cornflowerblue;
+    border: 2px solid cornflowerblue;
+  }
+
+  .streak {
+    width: 80%;
+    height: 20vh;
+    text-align: center;
+    background-color: cornflowerblue;
+    border: 2px solid cornflowerblue;
+    display: flex;
+    justify-content: center;
+    /* horizontal */
+    align-items: center;
+    /* vertical */
+    text-align: center;
+    gap: 5px;
+  }
+
+  .addtask {
+    width: 80%;
+    height: 80vh;
+    text-align: center;
+    background-color: cornflowerblue;
+    border: 2px solid cornflowerblue;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+  }
+
+  input {
+    width: 30%;
+    height: 20%;
+  }
+
+  a {
+    color: inherit;
+    /* Inherits text color from parent */
+    text-decoration: none;
+    /* Removes underline */
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }

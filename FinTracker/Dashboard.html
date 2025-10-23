@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="Dashboard.css">
+</head>
+
+<body>
+  <header>
+    <div class="home"><a href="HomePage.html">
+        <div class="img">
+          <img src="Group 2.png" alt="pic">
+        </div>
+        <H3>TrackIt</H3>
+      </a></div>
+
+    <nav>
+      <ul>
+
+        <li><a href="Dashboard.html">
+            <div class="img">
+              <img src="House_01.png" alt="pic">
+            </div> DashBoard
+          </a></li>
+
+        <li><a href="Track.html">
+            <div class="img">
+              <img src="Chart_Bar_Vertical_01.png" alt="pic">
+            </div>Tracking
+          </a></li>
+
+        <li><a href="settings.html">
+            <div class="img">
+              <img src="Settings_Future.png" alt="pic">
+            </div>Settings
+          </a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="complete card">
+        <div class="img"><img src="Circle_Check.png" alt="img"></div>Complete Tasks
+      </div>
+      <div class="pending card">
+        <div class="img"><img src="Square_Help.png" alt="img"></div>Pending Tasks
+      </div>
+      <div class="overdue card">
+        <div class="img"><img src="Triangle_Warning.png" alt="img"></div>Overdue Tasks
+      </div>
+      <div class="upcoming card">
+        <div class="img"><img src="Navigation.png" alt="img"></div>Upcoming Tasks
+      </div>
+    </div>
+
+    <div class="data">
+    </div>
+  </main>
+
+
+  <script>
+
+ let font=localStorage.getItem("font")
+        if(font=="lighter"){
+             document.documentElement.style.fontWeight = "lighter";
+        }
+        else if(font=="normal"){
+ document.documentElement.style.fontWeight = "normal";
+        }
+        else{
+ document.documentElement.style.fontWeight = "bolder";
+        }
+
+let mode = localStorage.getItem("mode");
+        if(mode=="dark"){
+             document.documentElement.style.backgroundColor = "black";
+        document.documentElement.style.color = "white";
+        }
+        else{
+             document.documentElement.style.backgroundColor = "white";
+        document.documentElement.style.color = "black";
+        }
+
+
+    let now = new Date()
+    let today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+
+
+    let event = document.body.querySelector(".pending")
+    event.addEventListener("click", function () {
+
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      let temp = document.body.querySelector(".data")
+      temp.innerHTML = ""
+      for (const element of tasks) {
+        let enddate = new Date(element.edate)
+        let date = new Date(enddate.getFullYear(), enddate.getMonth(), enddate.getDate());
+        if (element.status === "pending" && today.getTime() == date.getTime()) {
+          let taskdiv = document.createElement("div")
+          taskdiv.classList.add("datacard")
+          taskdiv.innerHTML = `
+  <p><strong>Task:</strong> ${element.content}</p>
+  <p><strong>Start:</strong> ${element.sdate}</p>
+  <p><strong>End:</strong> ${element.edate}</p>
+  <p><strong>Priority:</strong> ${element.priority}</p>
+  <button class="Done"  data-id="${element.id}">Done</button>
+`;
+
+
+
+          // ✅ Attach click handler AFTER the button is created
+          const doneBtn = taskdiv.querySelector(".Done");
+          doneBtn.addEventListener("click", function () {
+            const thisid = this.getAttribute("data-id");
+            let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+            for (const item of tasks) {
+              if (item.id === thisid) {
+                item.status = "complete";
+                 item.datecompleted=new Date();
+                break;
+              }
+            }
+           
+
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+            alert("Completed Successfully");
+
+            // Optional: remove the task visually or re-render
+            taskdiv.remove();
+
+
+
+          }
+          )
+          let temp = document.body.querySelector(".data")
+          temp.appendChild(taskdiv)
+        }
+      }
+    })
+
+
+
+
+    let event2 = document.body.querySelector(".complete")
+
+    event2.addEventListener("click", function () {
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      let temp = document.body.querySelector(".data")
+      temp.innerHTML = ""
+      for (const element of tasks) {
+        if (element.status === "complete") {
+          let taskdiv = document.createElement("div")
+          taskdiv.classList.add("datacard")
+          taskdiv.innerHTML = `
+  <p><strong>Task:</strong> ${element.content}</p>
+  <p><strong>Start:</strong> ${element.sdate}</p>
+  <p><strong>End:</strong> ${element.edate}</p>
+  <p><strong>Priority:</strong> ${element.priority}</p>
+  <p><strong>Date Completed :</strong> ${element.datecompleted}</p>
+`;
+
+
+
+          let temp = document.body.querySelector(".data")
+          temp.appendChild(taskdiv)
+
+        }
+
+
+      }
+    })
+
+
+
+    let event3 = document.body.querySelector(".overdue")
+
+    event3.addEventListener("click", function () {
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      let temp = document.body.querySelector(".data")
+      temp.innerHTML = ""
+      for (const element of tasks) {
+        let enddate = new Date(element.edate);
+        let date = new Date(enddate.getFullYear(), enddate.getMonth(), enddate.getDate())
+        if (element.status === "pending") {
+          if (today.getTime() > date.getTime()) {
+            let taskdiv = document.createElement("div")
+            taskdiv.classList.add("datacard")
+            taskdiv.innerHTML = `
+  <p><strong>Task:</strong> ${element.content}</p>
+  <p><strong>Start:</strong> ${element.sdate}</p>
+  <p><strong>End:</strong> ${element.edate}</p>
+  <p><strong>Priority:</strong> ${element.priority}</p>
+  <button class="Done"  data-id="${element.id}">Done</button>
+`;
+
+
+            // ✅ Attach click handler AFTER the button is created
+            const doneBtn = taskdiv.querySelector(".Done");
+            doneBtn.addEventListener("click", function () {
+              const thisid = this.getAttribute("data-id");
+              let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+              for (const item of tasks) {
+                if (item.id === thisid) {
+                  item.status = "complete";
+                  item.datecompleted=new Date();
+                  break;
+                }
+              }
+
+              localStorage.setItem("tasks", JSON.stringify(tasks));
+              alert("Completed Successfully");
+
+              // Optional: remove the task visually or re-render
+              taskdiv.remove();
+
+
+
+            })
+            let temp = document.body.querySelector(".data")
+            temp.appendChild(taskdiv)
+          }
+        }
+      }
+    })
+
+
+
+
+
+    let event4 = document.body.querySelector(".upcoming")
+    event4.addEventListener("click", function () {
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      let temp = document.body.querySelector(".data")
+      temp.innerHTML = ""
+      for (const element of tasks) {
+        if (element.status === "pending") {
+          let enddate = new Date(element.edate);
+          let date = new Date(enddate.getFullYear(), enddate.getMonth(), enddate.getDate())
+          if (today.getTime() < date.getTime()) {
+            let taskdiv = document.createElement("div")
+            taskdiv.classList.add("datacard")
+            taskdiv.innerHTML = `
+  <p><strong>Task:</strong> ${element.content}</p>
+  <p><strong>Start:</strong> ${element.sdate}</p>
+  <p><strong>End:</strong> ${element.edate}</p>
+  <p><strong>Priority:</strong> ${element.priority}</p>
+  <button class="Done"  data-id="${element.id}">Done</button>
+`;
+
+
+            // ✅ Attach click handler AFTER the button is created
+            const doneBtn = taskdiv.querySelector(".Done");
+            doneBtn.addEventListener("click", function () {
+              const thisid = this.getAttribute("data-id");
+              let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+              for (const item of tasks) {
+                if (item.id === thisid) {
+                  item.status = "complete";
+                  item.datecompleted=new Date();
+                  break;
+                }
+              }
+
+              localStorage.setItem("tasks", JSON.stringify(tasks));
+              alert("Completed Successfully");
+
+              // Optional: remove the task visually or re-render
+              taskdiv.remove();
+
+
+
+
+
+            })
+            let temp = document.body.querySelector(".data")
+            temp.appendChild(taskdiv)
+          }
+        }
+      }
+    })
+
+
+
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="Homepage.css">
+</head>
+
+<body>
+    <header>
+        <div class="home"><a href="HomePage.html">
+                <div class="img">
+                    <img src="Group 2.png" alt="pic">
+                </div>
+                <H3>TrackIt</H3>
+            </a></div>
+
+        <nav>
+            <ul>
+
+                <li><a href="Dashboard.html">
+                        <div class="img">
+                            <img src="House_01.png" alt="pic">
+                        </div> DashBoard
+                    </a></li>
+
+                <li><a href="Track.html">
+                        <div class="img">
+                            <img src="Chart_Bar_Vertical_01.png" alt="pic">
+                        </div>Tracking
+                    </a></li>
+
+                <li><a href="settings.html">
+                        <div class="img">
+                            <img src="Settings_Future.png" alt="pic">
+                        </div>Settings
+                    </a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="greeting">
+            <h2>Hi there ! Welcome Back</h2>
+        </div>
+        <div class="streak">
+            <h3>&#128293; Streak : </h3>
+            <h3 class="number">3</h3>
+        </div>
+        <div class="addtask">
+            <label for="task">Task</label>
+            <input type="text" id="task" placeholder="your task" name="task">
+
+            <label for="task-date">Start Date</label>
+            <input type="text" id="task-date">
+
+            <label for="end-date">End Date</label>
+            <input type="text" id="end-date">
+
+            <label for="Priority">Priority:</label>
+            <select id="Priority">
+                <option value="Hight">Hight</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+            </select>
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+
+
+
+
+
+    </main>
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        let font=localStorage.getItem("font")
+        if(font=="lighter"){
+             document.documentElement.style.fontWeight = "lighter";
+        }
+        else if(font=="normal"){
+ document.documentElement.style.fontWeight = "normal";
+        }
+        else{
+ document.documentElement.style.fontWeight = "bolder";
+        }
+
+        
+        let mode = localStorage.getItem("mode");
+        if(mode=="dark"){
+             document.documentElement.style.backgroundColor = "black";
+        document.documentElement.style.color = "white";
+        }
+        else{
+             document.documentElement.style.backgroundColor = "white";
+        document.documentElement.style.color = "black";
+        }
+        flatpickr("#task-date", {
+            dateFormat: "Y-m-d",
+            defaultDate: new Date()
+        });
+
+        flatpickr("#end-date", {
+            dateFormat: "Y-m-d",
+            defaultDate: new Date()
+        });
+       
+
+        function addTask(){
+ let task={
+            "content":document.getElementById("task").value,
+            "sdate":document.getElementById("task-date").value,
+            "edate":document.getElementById("end-date").value,
+            "priority":document.getElementById("Priority").value,
+            "status":"pending",
+            "datecompleted":new Date(),
+            "id": Date.now().toString()
+        }
+
+
+             let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    tasks.push(task);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+    // Optional: clear the form
+    document.getElementById("task").value = "";
+    document.getElementById("task-date").value = "";
+    document.getElementById("end-date").value = "";
+    document.getElementById("Priority").value = "Medium";
+
+    alert("Task added!");
+    console.log(task);
+    
+        }
+    </script>
+</body>
+
+</html>

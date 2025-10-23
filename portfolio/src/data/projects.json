@@ -1,0 +1,17 @@
+[
+  {
+    "title": "TrackIt",
+    "description": "This is a project made to implement Html , Css and Javascript to make a basic task tracking website",
+    "skills": ["Html", "Css", "Javascript"]
+  },
+  {
+    "title": "Contact Book",
+    "description": "This is a project made to implement a basic app using Nodejs and Express",
+    "skills": ["Mongoose", "Express", "Node"]
+  },
+   {
+    "title": "Youtube Landing Page",
+    "description": "This is a project made to clone landing page of Youtube using HTML and CSS .",
+    "skills": ["Html", "Css"]
+  }
+]

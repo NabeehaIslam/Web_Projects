@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+    <header>
+        <div class="home"><a href="HomePage.html">
+                <div class="img">
+                    <img src="Group 2.png" alt="pic">
+                </div>
+                <H3>TrackIt</H3>
+            </a></div>
+
+        <nav>
+            <ul>
+
+                <li><a href="Dashboard.html">
+                        <div class="img">
+                            <img src="House_01.png" alt="pic">
+                        </div> DashBoard
+                    </a></li>
+
+                <li><a href="Track.html">
+                        <div class="img">
+                            <img src="Chart_Bar_Vertical_01.png" alt="pic">
+                        </div>Tracking
+                    </a></li>
+
+                <li><a href="settings.html">
+                        <div class="img">
+                            <img src="Settings_Future.png" alt="pic">
+                        </div>Settings
+                    </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="mode box">
+            <label for="dmode">Dark Mode</label>
+            <input type="radio" name="mode" id="dmode" value="dark">
+
+            <label for="lmode">Light Mode</label>
+            <input type="radio" name="mode" id="lmode" value="light">
+        </div>
+
+        <div class="font box">
+            <label for="fontSize">Font Size:</label>
+            <select id="fontSize">
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+            </select>
+        </div>
+        <div class="notifications box">
+            <label for="email">Via Email</label>
+            <input type="checkbox" id="email" value="email">
+
+            <label for="message">Via Notification</label>
+            <input type="checkbox" id="message" value="message">
+
+        </div>
+    </main>
+
+    <script>
+        
+       document.querySelectorAll('input[name="mode"]').forEach(radio => {
+    radio.addEventListener("change", function () {
+      if (this.value === "dark") {
+        document.documentElement.style.backgroundColor = "black";
+        document.documentElement.style.color = "white";
+        localStorage.setItem("mode","dark")
+      } else {
+        document.documentElement.style.backgroundColor = "white";
+        document.documentElement.style.color = "black";
+        localStorage.setItem("mode","light")
+      }
+    });
+  });
+
+
+
+
+ document.getElementById("fontSize").addEventListener("change", function () {
+  let selected = this.value;
+
+  if (selected === "small") {
+    document.documentElement.style.fontWeight = "lighter";
+    localStorage.setItem("font", "lighter");
+  } else if (selected === "medium") {
+    document.documentElement.style.fontWeight = "normal";
+    localStorage.setItem("font", "normal");
+  } else {
+    document.documentElement.style.fontWeight = "bolder";
+    localStorage.setItem("font", "bolder");
+  }
+});
+
+
+
+
+
+    </script>
+</body>
+
+</html>

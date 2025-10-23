@@ -1,0 +1,10 @@
+:root{
+    --color-text:white;
+    --color-primary: rgba(61, 61, 195, 0.546);
+    --color-secondary:#745fc693;
+    --color-dark:#000000;
+    --color-bg:rgba(36, 19, 108, 0.22);
+
+
+    --font-robot:"Roboto"
+}
